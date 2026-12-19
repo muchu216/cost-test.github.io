@@ -152,13 +152,13 @@
       "</div>" +
       '<div class="hero-meta"><span>⏱ 约 3 分钟</span><span>📝 32 道题</span><span>🎁 16 种消费人格</span></div>' +
       "</section>";
+    html += renderXhsCard();
     html += renderStrip();
     html += '<section class="steps">' +
       '<div class="step"><div class="step-no">01 · 答题</div><h3>凭第一感觉选</h3><p>都是你熟悉的日常消费场景，没有标准答案，选更像你的那一个。</p></div>' +
       '<div class="step"><div class="step-no">02 · 出人格</div><h3>四轴组合成 16 型</h3><p>价值、决策、尝鲜、表达四个维度，组合成只属于你的消费人格。</p></div>' +
       '<div class="step"><div class="step-no">03 · 晒结果</div><h3>生成卡片分享</h3><p>一键保存你的结果长图，发到小红书，看看谁是和你同款的消费搭子。</p></div>' +
       "</section>";
-    html += renderXhsCard();
     html += '<p class="landing-foot"><b>内测原型</b> · 答题与报告只保存在你的设备上 · 本测试为娱乐向消费倾向测评，不构成任何心理诊断或专业建议</p>';
     app.innerHTML = html;
   }
