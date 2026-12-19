@@ -523,6 +523,11 @@
   });
 
   /* ---------------- boot ---------------- */
+  // 激活码门禁：未激活时不渲染真实内容（gate.js 会显示输码遮罩）
+  if (window.CPGate && !CPGate.unlocked()) {
+    app.innerHTML = "";
+    return;
+  }
   load();
   var params = new URLSearchParams(location.search);
   var r = params.get("r");
