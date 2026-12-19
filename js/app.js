@@ -271,9 +271,6 @@
       '<button class="btn btn-primary" data-action="share-card">📸 保存结果卡片</button>' +
       '<button class="btn btn-ghost" data-action="copy-text">复制分享文案</button>' +
       "</div>";
-    html += '<div class="share-bar card"><p>拉朋友一起测<small>把链接发给朋友，看看你的消费搭子是什么型</small></p>' +
-      '<div class="btns"><button class="btn btn-ghost" data-action="copy-link">复制测试链接</button>' +
-      '<button class="btn btn-ghost" data-action="share-card">保存卡片</button></div></div>';
     html += renderXhsCard();
     html += '<p class="disclaimer">* 本报告基于你的答题倾向生成，仅供娱乐与自我觉察参考，不构成心理诊断、医疗或投资建议。<br>原型演示版：答题与结果均在本机完成，不会上传你的答题数据。</p>';
     html += "</div>";
@@ -489,9 +486,6 @@
     else if (action === "share-card") { openShare(); }
     else if (action === "copy-text") {
       copyText(shareText(resultOf())).then(function () { toast("分享文案已复制 ✓"); }).catch(function () { manualCopy(shareText(resultOf())); });
-    }
-    else if (action === "copy-link") {
-      copyText(shareLink(resultOf().code)).then(function () { toast("测试链接已复制 ✓"); }).catch(function () { manualCopy(shareLink(resultOf().code)); });
     }
   });
 
