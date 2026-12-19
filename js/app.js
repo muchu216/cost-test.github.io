@@ -9,6 +9,13 @@
     progress: "cp_progress_v1"
   };
 
+  // 小红书账号入口：url 为主页直达链接，no 为对外展示的小红书号
+  var XHS = {
+    name: "Dwindy",
+    no: "440065076",
+    url: "https://www.xiaohongshu.com/user/profile/5e5b63cc000000000100628d"
+  };
+
   var state = {
     screen: "landing",
     index: 0,
@@ -151,8 +158,18 @@
       '<div class="step"><div class="step-no">02 · 出人格</div><h3>四轴组合成 16 型</h3><p>价值、决策、尝鲜、表达四个维度，组合成只属于你的消费人格。</p></div>' +
       '<div class="step"><div class="step-no">03 · 晒结果</div><h3>生成卡片分享</h3><p>一键保存你的结果长图，发到小红书，看看谁是和你同款的消费搭子。</p></div>' +
       "</section>";
+    html += renderXhsCard();
     html += '<p class="landing-foot"><b>内测原型</b> · 答题与报告只保存在你的设备上 · 本测试为娱乐向消费倾向测评，不构成任何心理诊断或专业建议</p>';
     app.innerHTML = html;
+  }
+
+  function renderXhsCard() {
+    return '<section class="xhs-card">' +
+      '<div class="xhs-icon">📕</div>' +
+      '<div class="xhs-info"><h3>关注我的小红书 @' + esc(XHS.name) + "</h3>" +
+      "<p>小红书号 " + XHS.no + " · 消费观碎碎念、测试结果交流，都在这里等你</p></div>" +
+      '<a class="btn btn-xhs" href="' + XHS.url + '" target="_blank" rel="noopener noreferrer">去主页看看 →</a>' +
+      "</section>";
   }
 
   function renderStrip() {
@@ -257,6 +274,7 @@
     html += '<div class="share-bar card"><p>拉朋友一起测<small>把链接发给朋友，看看你的消费搭子是什么型</small></p>' +
       '<div class="btns"><button class="btn btn-ghost" data-action="copy-link">复制测试链接</button>' +
       '<button class="btn btn-ghost" data-action="share-card">保存卡片</button></div></div>';
+    html += renderXhsCard();
     html += '<p class="disclaimer">* 本报告基于你的答题倾向生成，仅供娱乐与自我觉察参考，不构成心理诊断、医疗或投资建议。<br>原型演示版：答题与结果均在本机完成，不会上传你的答题数据。</p>';
     html += "</div>";
     app.innerHTML = html;
