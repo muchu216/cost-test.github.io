@@ -124,7 +124,6 @@
     lines.push(t.summary);
     lines.push("");
     lines.push("32 道题，3 分钟，看懂你花钱的样子。你是哪一型？");
-    lines.push("来测一测 → " + shareLink(r.code));
     return lines.join("\n");
   }
   function resultOf() {
